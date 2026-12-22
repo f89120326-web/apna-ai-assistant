@@ -114,6 +114,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             clipToPadding = false
             addView(scrollContent)
         }
+        chatScroll = mainScroll
         root.addView(mainScroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
         val hero = LinearLayout(this).apply {
