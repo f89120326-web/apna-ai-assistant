@@ -49,7 +49,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         super.onCreate(savedInstanceState)
         window.statusBarColor = bg
         window.navigationBarColor = bg
-        window.decorView.systemUiVisibility = 0
+        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
         tts = TextToSpeech(this, this)
         buildUi()
     }
@@ -125,8 +125,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
         hero.addView(label("HOW CAN I HELP YOU?", 11f, muted, true))
         micButton = TextView(this).apply {
-            text = "🎙"
-            textSize = 38f
+            text = "MIC"
+            textSize = 23f
             gravity = Gravity.CENTER
             setTextColor(Color.rgb(4, 18, 29))
             background = gradient(cyan, Color.rgb(102, 255, 207), 100f)
@@ -239,6 +239,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
         composer.addView(send, LinearLayout.LayoutParams(48, 46).apply { leftMargin = 5 })
         root.addView(composer, LinearLayout.LayoutParams(-1, -2).apply { topMargin = 10 })
+
+        root.setOnApplyWindowInsetsListener { view, insets ->
+            view.setPadding(16, 10 + insets.systemWindowInsetTop, 16, 12 + insets.systemWindowInsetBottom)
+            insets
+        }
+        root.requestApplyInsets()
 
         val privacy = label("🔒  MICROPHONE IS USED ONLY WHEN YOU TAP", 9f, muted, true).apply {
             gravity = Gravity.CENTER
