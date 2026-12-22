@@ -81,7 +81,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             setPadding(2, 2, 2, 14)
         }
         val logo = TextView(this).apply {
-            text = "✦"
+            text = "🚀"
             textSize = 25f
             gravity = Gravity.CENTER
             setTextColor(bg)
@@ -92,7 +92,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val nameBlock = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(12, 0, 0, 0)
-            addView(label("APNA AI", 21f, white, true))
+            addView(label("ROCKET AI", 21f, white, true))
             addView(label("YOUR PERSONAL ASSISTANT", 9f, muted, true))
         }
         top.addView(nameBlock, LinearLayout.LayoutParams(0, -2, 1f))
@@ -177,7 +177,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             setPadding(14, 14, 14, 14)
             background = rounded(Color.rgb(17, 32, 55), 18f)
         }
-        welcome.addView(label("✦  APNA AI", 11f, cyan, true))
+        welcome.addView(label("✦  ROCKET AI", 11f, cyan, true))
         welcome.addView(label("Sat Sri Akal! 👋\nI'm ready to help. Ask me anything or tell me what to open.", 14f, white).apply {
             setLineSpacing(4f, 1f)
             setPadding(0, 8, 0, 0)
@@ -226,7 +226,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             background = rounded(Color.rgb(13, 23, 42), 25f, Color.rgb(42, 67, 95))
         }
         typed = EditText(this).apply {
-            hint = "Message APNA AI…"
+            hint = "Message ROCKET AI…"
             textSize = 14f
             setTextColor(white)
             setHintTextColor(muted)
@@ -322,12 +322,14 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
 
     private fun handleCommand(raw: String) {
-        val command = raw.lowercase(Locale.ROOT)
+        val cleaned = raw.trim().replace(Regex("(?i)^(hey\\s+)?rocket[, ]*"), "").trim()
+        val commandText = if (cleaned.isBlank()) "Hello Rocket" else cleaned
+        val command = commandText.lowercase(Locale.ROOT)
         if (command.contains("developer") || command.contains("who made you") || command.contains("who created you") ||
             command.contains("ਕਿਸ ਨੇ ਬਣਾਇਆ") || command.contains("ਕਿਸਨੇ ਬਣਾਇਆ") || command.contains("डेवलपर") || command.contains("किसने बनाया")) {
-            transcript.text = "YOU  /  " + raw + "\n\nAPNA AI  /  Pindu-Tiwana"
+            transcript.text = "YOU  /  " + raw + "\n\nROCKET AI  /  Pindu-Tiwana"
             speak("Pindu-Tiwana")
-            status.text = "SYSTEM READY • APNA AI"
+            status.text = "SYSTEM READY • ROCKET AI"
             return
         }
         val reply: String = when {
@@ -367,9 +369,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                     1 -> "नमस्ते! मैं आपकी कैसे मदद कर सकता हूँ?"
                     else -> "Hello! How can I help you?"
                 }
-            else -> { askAI(raw); return }
+            else -> { askAI(commandText); return }
         }
-        transcript.text = "YOU  /  $raw\n\nAPNA AI  /  $reply"
+        transcript.text = "YOU  /  $raw\n\nROCKET AI  /  $reply"
         status.text = "SYSTEM READY  •  TAP TO ACTIVATE"
         speak(reply)
     }
@@ -378,7 +380,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         if (busy) return
         busy = true
         status.text = "✦ THINKING…"
-        transcript.text = "YOU  /  " + raw + "\n\nAPNA AI  /  ਸੋਚ ਰਿਹਾ ਹਾਂ…"
+        transcript.text = "YOU  /  " + raw + "\n\nROCKET AI  /  ਸੋਚ ਰਿਹਾ ਹਾਂ…"
         val history = JSONArray()
         val start = (chatHistory.length() - 8).coerceAtLeast(0)
         for (i in start until chatHistory.length()) history.put(chatHistory.getJSONObject(i))
@@ -389,13 +391,13 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                     chatHistory.put(JSONObject().put("role", "user").put("content", raw))
                     chatHistory.put(JSONObject().put("role", "assistant").put("content", answer))
                     while (chatHistory.length() > 12) chatHistory.remove(0)
-                    transcript.text = "YOU  /  " + raw + "\n\nAPNA AI  /  " + answer
-                    status.text = "SYSTEM READY • APNA AI"
+                    transcript.text = "YOU  /  " + raw + "\n\nROCKET AI  /  " + answer
+                    status.text = "SYSTEM READY • ROCKET AI"
                     typed.setText("")
                     speak(answer)
                 } else {
                     status.text = "CONNECTION ISSUE • TRY AGAIN"
-                    transcript.text = "YOU  /  " + raw + "\n\nAPNA AI  /  I couldn't connect. Check internet and try again. " + (error ?: "")
+                    transcript.text = "YOU  /  " + raw + "\n\nROCKET AI  /  I couldn't connect. Check internet and try again. " + (error ?: "")
                 }
             }
         }
@@ -436,7 +438,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             tts?.language = Locale("en", "IN")
             Toast.makeText(this, "Selected voice unavailable. Check Android Text-to-Speech voice data.", Toast.LENGTH_LONG).show()
         }
-        tts?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "apna-reply")
+        tts?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "rocket-reply")
     }
 
     override fun onInit(statusCode: Int) {
